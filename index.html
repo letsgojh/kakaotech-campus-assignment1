@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="todo-app">
+      <header class="todo-header">
+        <p class="eyebrow">Productivity</p>
+        <h1 id="app-title">Todo App</h1>
+        <p class="description">오늘 해야 할 일을 간단하게 정리하세요.</p>
+      </header>
+
+      <section class="todo-panel" aria-labelledby="app-title">
+        <div class="date-navigator" aria-label="주차 이동">
+          <button type="button" class="date-button" id="previous-week-button">이전 주</button>
+          <p class="selected-date" id="selected-date" aria-live="polite"></p>
+          <button type="button" class="date-button" id="next-week-button">다음 주</button>
+        </div>
+
+        <div class="week-view" id="week-view" aria-label="주간 날짜 목록"></div>
+
+        <form class="todo-form" id="todo-form" novalidate>
+          <label class="sr-only" for="todo-input">새 Todo 입력</label>
+          <input
+            type="text"
+            id="todo-input"
+            class="todo-input"
+            placeholder="할 일을 입력하세요"
+            autocomplete="off"
+          />
+          <button type="submit" class="add-button">추가</button>
+        </form>
+
+        <p class="message" id="todo-message" aria-live="polite"></p>
+
+        <div class="filter-tabs" aria-label="Todo 상태 필터">
+          <button type="button" class="filter-tab active" data-filter="all">전체</button>
+          <button type="button" class="filter-tab" data-filter="active">진행 중</button>
+          <button type="button" class="filter-tab" data-filter="completed">완료</button>
+        </div>
+
+        <ul class="todo-list" id="todo-list" aria-label="Todo 목록"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
