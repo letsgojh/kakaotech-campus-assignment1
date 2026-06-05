@@ -1,0 +1,392 @@
+:root {
+  --primary-color: #672be0;
+  --primary-hover-color: #5420bd;
+  --background-color: #f6f4fb;
+  --surface-color: #ffffff;
+  --text-color: #1f1b2e;
+  --muted-text-color: #716a80;
+  --border-color: #e4deef;
+  --danger-color: #dc2626;
+  --success-color: #15803d;
+  --shadow-color: rgba(31, 27, 46, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--text-color);
+  background: var(--background-color);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* 첫 진입 시 화면 요소가 아래에서 부드럽게 올라오며 나타나도록 합니다. */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 32px 16px;
+}
+
+.todo-panel {
+  width: min(100%, 640px);
+  padding: 32px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 20px 45px var(--shadow-color);
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.todo-header {
+  width: min(100%, 640px);
+  text-align: center;
+  margin-bottom: 24px;
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary-color);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.description {
+  margin: 10px 0 0;
+  color: var(--muted-text-color);
+  line-height: 1.5;
+}
+
+.date-navigator {
+  display: grid;
+  grid-template-columns: 88px 1fr 88px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #faf9fd;
+}
+
+.date-button {
+  height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--primary-color);
+  font-weight: 700;
+  background: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.date-button:hover {
+  border-color: var(--primary-color);
+  background: #f3efff;
+}
+
+.selected-date {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.week-view {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.week-day-button {
+  min-width: 0;
+  min-height: 72px;
+  padding: 8px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  background: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.week-day-button:hover {
+  border-color: var(--primary-color);
+  background: #f8f5ff;
+}
+
+.week-day-button.selected {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(103, 43, 224, 0.14);
+}
+
+.week-day-button.today {
+  color: #ffffff;
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.week-day-button.today .week-todo-count {
+  color: #ede7ff;
+}
+
+.week-day-name,
+.week-day-number,
+.week-todo-count {
+  display: block;
+}
+
+.week-day-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.week-day-number {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.week-todo-count {
+  margin-top: 4px;
+  color: var(--muted-text-color);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: 1fr 88px;
+  gap: 10px;
+}
+
+.todo-input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(103, 43, 224, 0.16);
+}
+
+.edit-input {
+  height: 38px;
+}
+
+.add-button,
+.todo-action-button {
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.add-button {
+  height: 46px;
+  color: #ffffff;
+  background: var(--primary-color);
+}
+
+.add-button:hover {
+  background: var(--primary-hover-color);
+}
+
+.message {
+  min-height: 22px;
+  margin: 12px 0 0;
+  color: var(--danger-color);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.message.success {
+  color: var(--success-color);
+}
+
+.filter-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #faf9fd;
+}
+
+.filter-tab {
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted-text-color);
+  font-weight: 700;
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-tab:hover {
+  color: var(--primary-color);
+}
+
+.filter-tab.active {
+  color: #ffffff;
+  background: var(--primary-color);
+  box-shadow: 0 8px 18px rgba(103, 43, 224, 0.22);
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.todo-text {
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.todo-item.completed .todo-text {
+  color: var(--muted-text-color);
+  text-decoration: line-through;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.todo-action-button {
+  min-width: 56px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  background: #ffffff;
+}
+
+.todo-action-button:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.delete-button:hover {
+  border-color: var(--danger-color);
+  color: var(--danger-color);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .todo-panel {
+    padding: 24px;
+  }
+
+  .todo-form,
+  .date-navigator,
+  .todo-item {
+    grid-template-columns: 1fr;
+  }
+
+  .week-view {
+    grid-template-columns: repeat(7, minmax(42px, 1fr));
+    gap: 5px;
+  }
+
+  .week-day-button {
+    min-height: 64px;
+    padding: 7px 3px;
+  }
+
+  .week-day-number {
+    font-size: 17px;
+  }
+
+  .week-todo-count {
+    font-size: 11px;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
+  .todo-actions {
+    justify-content: stretch;
+  }
+
+  .todo-action-button {
+    flex: 1;
+  }
+}
