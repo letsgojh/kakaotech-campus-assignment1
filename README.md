@@ -1,61 +1,81 @@
-# 과제1 vanilla js로 todo 앱 만들기
+# 과제2 React로 todo 앱 마이그레이션 하기
 
-HTML, CSS, Vanilla JavaScript만 사용해 구현한 Todo 웹 앱입니다. Todo 생성, 수정, 완료 처리, 삭제 기능과 함께 일간/주간 뷰, 상태 필터, 로컬스토리지 저장 기능을 제공합니다.
+Vanilla JS로 구현한 1차 Todo 앱을 React 기반으로 마이그레이션한 프로젝트입니다.
 
 ## 실행 방법
 
-프로젝트 폴더에서 `index.html` 파일을 브라우저로 열면 바로 실행할 수 있습니다.
-
 ```bash
-cd /mnt/d/kakaotech-campus-assignment1
+npm install
+npm run dev
 ```
 
-파일 탐색기에서 `index.html`을 더블클릭합니다.
-
-## 프로젝트 구조
+개발 서버가 실행되면 브라우저에서 아래 주소로 접속합니다.
 
 ```text
-kakaotech-campus-assignment1/
+http://localhost:5173/
+```
+
+프로덕션 빌드는 아래 명령으로 확인할 수 있습니다.
+
+```bash
+npm run build
+```
+
+린트 검사는 아래 명령으로 실행합니다.
+
+```bash
+npm run lint
+```
+
+## 디렉토리 구조
+
+```text
+assignment-2/
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   ├── main.jsx
+│   └── assets/
 ├── index.html
-├── style.css
-├── app.js
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── eslint.config.js
 └── README.md
 ```
 
-- `index.html`: Todo 앱의 HTML 레이아웃과 주요 DOM 구조
-- `style.css`: 미니멀한 UI 스타일, 반응형 스타일, 초기 진입 애니메이션
-- `app.js`: Todo CRUD, 날짜/주간 뷰, 필터링, 로컬스토리지 로직
-- `README.md`: 프로젝트 설명 문서
-
 ## 구현 기능
 
-- Todo 생성
-- 빈 입력값 안내 메시지 표시
-- Todo 목록 렌더링
-- Todo 수정
-- Todo 완료 / 완료 취소
-- Todo 삭제
-- 완료된 Todo 시각적 구분
+- Todo 생성, 조회, 수정, 완료 처리, 삭제
+- 빈 입력값 제출 시 안내 메시지 표시
+- 완료된 Todo 취소선 표시
+- `prompt()` 대신 Todo 항목 안에서 인라인 수정 입력창 제공
 - 전체 / 진행 중 / 완료 상태별 필터링
-- 선택 날짜 기준 일간 Todo 표시
-- 이번 주 월요일부터 일요일까지 주간 뷰 표시
+- 선택된 필터 탭 시각적 구분
+- 오늘 날짜 표시 및 주간 날짜 목록 표시
 - 이전 주 / 다음 주 이동
-- 날짜 클릭 시 해당 날짜 Todo 표시
-- 날짜별 Todo 개수 표시
+- 날짜 선택 시 해당 날짜의 Todo만 표시
+- 각 날짜별 Todo 개수 표시
 - 오늘 날짜 시각적 강조
-- 로컬스토리지 저장 및 새로고침 후 데이터 복원
-- 첫 화면 진입 시 자연스럽게 나타나는 애니메이션
+- Todo 변경 사항 로컬스토리지 자동 저장
+- 새로고침 후 로컬스토리지 데이터 복원
+- 선택한 주차 상태 로컬스토리지 저장 및 복원
 
 ## 활용 스택
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
+- React
+- Vite
+- JavaScript
+- Tailwind CSS v4
+- CSS
 - LocalStorage
 
 ## 참고사항
 
-- 별도의 라이브러리나 프레임워크를 사용하지 않았습니다.
-- Todo 데이터는 브라우저 로컬스토리지에 `dailyTodoList` 키로 저장됩니다.
-- 로컬스토리지 데이터는 같은 브라우저 환경에서 유지됩니다.
-- 브라우저의 사이트 데이터 또는 로컬스토리지를 삭제하면 저장된 Todo도 함께 삭제됩니다.
+- 1차 과제의 Vanilla JS 구조와 스타일을 최대한 유지하면서 React 상태 기반 렌더링으로 변경했습니다.
+- Todo 데이터는 `dailyTodoList` 키로 로컬스토리지에 JSON 형태로 저장됩니다.
+- 주간 뷰의 시작 날짜는 `dailyTodoWeekStart` 키로 로컬스토리지에 저장됩니다.
