@@ -1,0 +1,15 @@
+.env*
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+.vdnv/
+
+# Local database/runtime files
+*.db
+
+# Accidental shell redirection artifact
+=0.111.0
