@@ -45,7 +45,7 @@ assignment-3/
 
 ### Backend
 
-`backend/.env.local`
+`assignment-3/backend/.env.local`
 
 ```env
 DATABASE_URL=sqlite:///./todos.db
@@ -54,7 +54,7 @@ CORS_ALLOW_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 
 ### Frontend
 
-`frontend/.env.local`
+`assignment-3/frontend/.env.local`
 
 ```env
 BACKEND_API_URL=http://127.0.0.1:8000
@@ -65,7 +65,7 @@ BACKEND_API_URL=http://127.0.0.1:8000
 ### Backend
 
 ```bash
-cd backend
+cd assignment-3/backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -74,7 +74,7 @@ pip install -r requirements.txt
 ### Frontend
 
 ```bash
-cd frontend
+cd assignment-3/frontend
 npm install
 ```
 
@@ -85,7 +85,7 @@ npm install
 ### 1. Backend
 
 ```bash
-cd backend
+cd assignment-3/backend
 source .venv/bin/activate
 python3 -m uvicorn main:app --reload
 ```
@@ -99,7 +99,7 @@ http://127.0.0.1:8000
 ### 2. Frontend
 
 ```bash
-cd frontend
+cd assignment-3/frontend
 npm run dev
 ```
 
@@ -132,28 +132,28 @@ FastAPI에서 제공하는 Todo API입니다.
 
 ## Main Files
 
-- `backend/main.py`: FastAPI Todo CRUD API
-- `frontend/app/api/todos/route.ts`: Next.js API Route 목록 조회/생성
-- `frontend/app/api/todos/[todoId]/route.ts`: Next.js API Route 단건 조회/수정/삭제
-- `frontend/app/todos/actions.ts`: Server Actions
-- `frontend/app/todos/page.tsx`: Todo 목록 페이지
-- `frontend/app/todos/new/page.tsx`: Todo 생성 페이지
-- `frontend/app/todos/[todoId]/page.tsx`: Todo 수정 페이지
-- `frontend/app/todos/error.tsx`: Todo 에러 화면
-- `frontend/app/todos/loading.tsx`: Todo 로딩 화면
+- `assignment-3/backend/main.py`: FastAPI Todo CRUD API
+- `assignment-3/frontend/app/api/todos/route.ts`: Next.js API Route 목록 조회/생성
+- `assignment-3/frontend/app/api/todos/[todoId]/route.ts`: Next.js API Route 단건 조회/수정/삭제
+- `assignment-3/frontend/app/todos/actions.ts`: Server Actions
+- `assignment-3/frontend/app/todos/page.tsx`: Todo 목록 페이지
+- `assignment-3/frontend/app/todos/new/page.tsx`: Todo 생성 페이지
+- `assignment-3/frontend/app/todos/[todoId]/page.tsx`: Todo 수정 페이지
+- `assignment-3/frontend/app/todos/error.tsx`: Todo 에러 화면
+- `assignment-3/frontend/app/todos/loading.tsx`: Todo 로딩 화면
 
 ## Check
 
 ### Backend
 
 ```bash
-cd backend
+cd assignment-3/backend
 python3 -m compileall main.py
 ```
 
 ### Frontend
 
 ```bash
-cd frontend
+cd assignment-3/frontend
 npx tsc --noEmit
 ```
